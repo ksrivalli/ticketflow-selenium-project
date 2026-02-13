@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Ticket</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Create Ticket</h2>
+
+    <form th:action="@{/tickets}" th:object="${ticketForm}" method="post" id="ticket-form">
+        <div class="field">
+            <label for="title">Title</label>
+            <input id="title" th:field="*{title}" type="text" maxlength="100">
+            <div class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+        </div>
+
+        <div class="field">
+            <label for="description">Description</label>
+            <textarea id="description" th:field="*{description}" rows="5" maxlength="2000"></textarea>
+            <div class="error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
+        </div>
+
+        <div class="field">
+            <label for="category">Category</label>
+            <select id="category" th:field="*{category}">
+                <option value="">Select category</option>
+                <option th:each="category : ${categories}" th:value="${category}" th:text="${category}"></option>
+            </select>
+            <div class="error" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></div>
+        </div>
+
+        <div class="field">
+            <label for="priority">Priority</label>
+            <select id="priority" th:field="*{priority}">
+                <option value="">Select priority</option>
+                <option th:each="priority : ${priorities}" th:value="${priority}" th:text="${priority}"></option>
+            </select>
+            <div class="error" th:if="${#fields.hasErrors('priority')}" th:errors="*{priority}"></div>
+        </div>
+
+        <button id="create-ticket-btn" type="submit">Create</button>
+        <a class="button secondary" th:href="@{/tickets}">Cancel</a>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TicketFlow Login</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container" style="max-width: 420px;">
+    <h2>TicketFlow - Login</h2>
+
+    <div th:if="${param.error}" class="alert alert-error">Invalid username or password.</div>
+    <div th:if="${param.logout}" class="alert alert-success">Logged out successfully.</div>
+
+    <form th:action="@{/login}" method="post">
+        <div class="field">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" required>
+        </div>
+        <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required>
+        </div>
+        <button id="login-button" type="submit">Sign In</button>
+    </form>
+
+    <p style="margin-top: 1rem; font-size: 0.9rem;">Users: admin/admin123, agent/agent123, user/user123, user2/user2123</p>
+</div>
+</body>
+</html>
